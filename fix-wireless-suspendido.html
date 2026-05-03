@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>🚫 Servicio Suspendido — Fix Wireless</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#0b1220;color:#e8eefc}
+  .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+  .card{width:100%;max-width:540px;background:#111a2e;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden;border:1px solid rgba(255,255,255,.06)}
+  .hdr{padding:32px 28px 16px;text-align:center;background:linear-gradient(180deg,var(--primary,#0b6cff) 0,transparent 100%)}
+  .hdr img{max-width:180px;max-height:80px;display:block;margin:0 auto 14px;background:#fff;border-radius:14px;padding:10px}
+  .hdr h1{margin:8px 0 0;font-size:22px;font-weight:700;letter-spacing:-.02em}
+  .hdr .company{opacity:.85;font-size:14px;margin-top:4px}
+  .alert{margin:20px 28px;background:#2a1e0f;border:1px solid #7a4a12;color:#ffc07a;padding:14px 16px;border-radius:12px;font-size:14px;line-height:1.5}
+  .alert b{color:#ffd89e}
+  .body{padding:8px 28px 20px}
+  .message{font-size:16px;line-height:1.6;color:#cfd9ee;white-space:pre-wrap}
+  .info{margin:18px 0;background:#0c1629;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:14px 16px;font-size:14px}
+  .info .row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
+  .info .row:last-child{border:none}
+  .info .k{opacity:.7}
+  .info .v{font-weight:600;color:#fff}
+  h2.sec{font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:#9fb2d0;margin:24px 0 10px;font-weight:700}
+  .methods{display:flex;flex-direction:column;gap:8px}
+  .method{background:#0c1629;border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:10px 14px;font-size:14px;text-decoration:none;color:inherit;display:block}
+  .method b{color:#fff;display:block;margin-bottom:3px}
+  .method span{color:#9fb2d0;font-size:13px}
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .contact a{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--accent,#19c37d);color:#001022;padding:12px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px}
+  .contact a.tel{background:#2a72ff;color:#fff}
+  .ftr{padding:16px 28px 22px;text-align:center;color:#7a88a6;font-size:12px;border-top:1px solid rgba(255,255,255,.05)}
+  @media (max-width:540px){.contact{grid-template-columns:1fr}.hdr h1{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card" id="card"></div></div>
+<script>
+// Config embebida — auto-contenido, sin dependencias externas.
+const CFG = {"enabled":true,"company_name":"Fix Wireless","logo_url":"data:image/png;base64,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","primary_color":"#dc2626","accent_color":"#1e40af","title":"🚫 Servicio Suspendido","message":"Hola, tu servicio de internet está suspendido por falta de pago. Por favor regulariza tu situación para reactivar el servicio inmediatamente.","footer":"Gracias por tu preferencia.","payment_methods":[{"icon":"📱","label":"WhatsApp","info":"Avisar a Fix Wireless","link":"+528148090277"},{"icon":"🏦","label":"Transferencia","info":"CLABE: 0000 0000 0000 0000 — Banco XYZ","link":""},{"icon":"🏪","label":"OXXO","info":"Referencia: 0000-0000-0000","link":""}],"contact_phone":"8148090277","contact_whatsapp":"+528148090277","contact_email":"fixwirelesscompany@gmail.com","contact_address":"EJ.FCO VILLA","panel_public_url":"isp-billing-manager.emergent.host","external_suspension_url":"","show_amount":true,"show_due_date":true,"show_client_name":true,"custom_html":""};
+
+function esc(s){ if(s===null||s===undefined) return ""; return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+
+function render(){
+  const cfg = CFG;
+  document.documentElement.style.setProperty("--primary", cfg.primary_color || "#0b6cff");
+  document.documentElement.style.setProperty("--accent", cfg.accent_color || "#19c37d");
+
+  const logo = cfg.logo_url ? '<img src="'+esc(cfg.logo_url)+'" alt="logo" onerror="this.style.display=\'none\'"/>' : "";
+  const company = cfg.company_name || "";
+  const title = cfg.title || "Servicio Suspendido";
+  const message = cfg.message || "Tu servicio de internet está suspendido por falta de pago.";
+  const footer = cfg.footer || ("© " + new Date().getFullYear() + " " + (company || "Fix Pagos"));
+
+  // Métodos de pago
+  let methodsHtml = "";
+  const methods = Array.isArray(cfg.payment_methods) ? cfg.payment_methods : [];
+  if (methods.length) {
+    const rows = methods.map(function(m){
+      const inner = '<b>'+esc((m && (m.label || m.name || m.type)) || "Método")+'</b>'
+                  + (m && m.info ? '<span>'+esc(m.info)+'</span>' : (m && m.details ? '<span>'+esc(m.details)+'</span>' : ''));
+      const icon = (m && m.icon) ? (esc(m.icon)+' ') : '';
+      if (m && m.link) {
+        return '<a class="method" href="'+esc(m.link)+'" target="_blank" rel="noopener">'+icon+inner+'</a>';
+      }
+      return '<div class="method">'+icon+inner+'</div>';
+    }).join("");
+    methodsHtml = '<h2 class="sec">💳 Métodos de pago</h2><div class="methods">'+rows+'</div>';
+  }
+
+  // Contacto
+  const wa = (cfg.contact_whatsapp || "").replace(/[^0-9+]/g, "");
+  const tel = (cfg.contact_phone || "").replace(/\s/g, "");
+  const email = (cfg.contact_email || "").trim();
+  const contactParts = [];
+  if (wa) contactParts.push('<a href="https://wa.me/'+esc(wa)+'?text='+encodeURIComponent("Hola, mi servicio está suspendido. ¿Me pueden ayudar?")+'" target="_blank" rel="noopener">💬 WhatsApp</a>');
+  if (tel) contactParts.push('<a class="tel" href="tel:'+esc(tel)+'">📞 Llamar</a>');
+  if (email) contactParts.push('<a class="tel" href="mailto:'+esc(email)+'">✉️ Email</a>');
+  const contactHtml = contactParts.length ? '<h2 class="sec">📩 Contáctanos</h2><div class="contact">'+contactParts.join("")+'</div>' : "";
+
+  const addrHtml = cfg.contact_address ? '<div class="info"><div class="row"><span class="k">Dirección</span><span class="v">'+esc(cfg.contact_address)+'</span></div></div>' : "";
+
+  document.getElementById("card").innerHTML =
+    '<div class="hdr">'
+    + logo
+    + '<h1>'+esc(title)+'</h1>'
+    + (company ? '<div class="company">'+esc(company)+'</div>' : "")
+    + '</div>'
+    + '<div class="alert"><b>⚠️ Servicio desconectado</b> — Regulariza tu pago para reactivar inmediatamente.</div>'
+    + '<div class="body">'
+      + '<p class="message">'+esc(message)+'</p>'
+      + addrHtml
+      + methodsHtml
+      + contactHtml
+      + (cfg.custom_html ? '<div style="margin-top:18px">'+cfg.custom_html+'</div>' : "")
+    + '</div>'
+    + '<div class="ftr">'+esc(footer)+'</div>';
+}
+render();
+</script>
+</body>
+</html>
